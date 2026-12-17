@@ -6,7 +6,7 @@
 [![Execution](https://img.shields.io/badge/Execution-100%25%20Client--Side%20Offline-brightgreen.svg)]()
 [![Author](https://img.shields.io/badge/Author-Srinivas%20Jangiti-purple.svg)](https://www.linkedin.com/in/srinivasajan/)
 
-> **Vaultify** is a military-grade, 100% client-side zero-knowledge file encryption, image steganography, integrity verification, and digital shredding suite. It transforms sensitive files into tamper-proof encrypted containers or conceals them inside ordinary PNG carrier photos — with zero server interaction, zero telemetry, dual-factor keyfile defense, and instant in-memory self-destruction.
+> **Vaultify** is a client-side file encryption, PNG data embedding, integrity verification, and in-memory sanitization demonstration. It transforms sensitive files into authenticated encrypted containers or conceals them inside ordinary PNG carrier photos — with zero server interaction, zero telemetry, optional keyfile support and in-memory buffer clearing.
 
 ---
 
@@ -27,14 +27,14 @@
 ## ⚡ Key Features
 
 - **100% Offline & Client-Side Execution**: All cryptographic routines run strictly inside browser memory via the native [Web Crypto API](https://developer.mozilla.org/en-US/docs/Web/API/Web_Crypto_API). Your files, keys, and passphrases never touch a server or network.
-- **Authenticated Encryption (AES-256-GCM)**: Uses 256-bit Galois/Counter Mode (GCM) with a 128-bit authentication tag, guaranteeing confidentiality, integrity, and tamper detection (AEAD).
-- **Dual-Factor Security (Password + Keyfile 2FA)**: Strengthen vaults with an optional physical `.key` cryptographic keyfile. The key derivation fuses `SHA-256(Passphrase || KeyfileBytes)` through PBKDF2, rendering brute-force attacks impossible without physical possession of the file.
+- **Authenticated Encryption (AES-256-GCM)**: Uses 256-bit Galois/Counter Mode (GCM) with a 128-bit authentication tag, with authenticated encryption and tamper detection (AEAD).
+- **Dual-Factor Security (Password + Keyfile 2FA)**: Strengthen vaults with an optional physical `.key` cryptographic keyfile. The key derivation fuses `SHA-256(Passphrase || KeyfileBytes)` through PBKDF2, incorporating the keyfile into the derived key.
 - **Custom Carrier Image Steganography**: Conceal encrypted vaults inside innocent-looking PNG carrier images. Choose the built-in **Cyber Shield Carrier** or upload **any custom photo** (PNG, JPG, WebP). Decrypt simply by dropping the PNG photo back into Vaultify.
 - **Interactive In-Browser ZIP Archive Explorer**: Decrypt multi-file or folder vaults directly in browser memory without extracting to your drive. Search files, preview images, PDFs, code, text, or audio inline, and download individual files or the complete archive.
 - **Cryptographic Hash & Integrity Inspector**: Real-time client-side calculation of **SHA-256**, **SHA-512**, and **SHA-1** fingerprints. Includes an instant **Checksum Match Verifier** to audit file integrity against tampering.
-- **Digital File Shredder & Data Sanitizer**: Client-side data destruction simulator supporting **DoD 5220.22-M** (3-pass 0x00, 0xFF, CSPRNG noise), **NIST SP 800-88 Rev 1**, and Zero-fill overwrites. Generates verifiable, timestamped **Certificates of Digital Destruction**.
+- **In-memory sanitization demonstration**: Simulates overwrite patterns on a browser memory copy and records pre- and post-operation hashes. It does not overwrite or delete the original file on disk, and its generated report is not proof of physical media sanitization or standards compliance.
 - **Cryptographic Password Generator**: Select from **4-Word Diceware**, **6-Word Diceware**, **24-Character Complex**, or **256-Bit Raw Hex** cryptographic keys powered by `crypto.getRandomValues()`.
-- **In-Memory Preview & Self-Destruct**: View decrypted images, audio, video, PDFs, and text directly in memory. Triggering "Self-Destruct" immediately wipes memory buffers, revokes all Blob URLs, and cleanses the DOM.
+- **In-Memory Preview & Self-Destruct**: View decrypted images, audio, video, PDFs, and text directly in memory. Triggering "Self-Destruct" clears application-controlled buffers, revokes Blob URLs, and removes previews.
 - **Installable PWA (v2)**: Optimized Service Worker cache and Web App Manifest enable standalone offline operation on desktop and mobile.
 
 ---
@@ -95,14 +95,16 @@ flowchart TD
 
 ## 🛡️ Security Model & Threat Assessment
 
+This is an unaudited portfolio project, not a certified security product. Browser-level buffer clearing is not equivalent to deleting files from storage. The application’s sanitization feature operates on an in-memory copy and must not be relied on as proof of disk erasure.
+
 | Security Property | Implementation Details |
 | :--- | :--- |
 | **Confidentiality** | AES-256-GCM authenticated cipher preventing unauthorized plaintext access. |
-| **Integrity & Tamper Proofing** | 128-bit GCM authentication tag. Any alteration of ciphertext aborts decryption. |
-| **Dual-Factor Protection (2FA)** | Key derivation incorporates physical `.key` entropy, neutralizing dictionary and credential-stuffing attacks. |
-| **Brute-Force Cost** | High-iteration PBKDF2 (default 250,000 rounds) makes offline GPU dictionary attacks prohibitively expensive. |
+| **Integrity & Tamper Detection** | 128-bit GCM authentication tag. Any alteration of ciphertext aborts decryption. |
+| **Dual-Factor Protection (2FA)** | Key derivation incorporates physical `.key` entropy, adding another input to the derived key. |
+| **Brute-Force Cost** | High-iteration PBKDF2 (default 250,000 rounds) adds computational cost to password guessing. |
 | **Zero-Knowledge** | Zero server-side components. No keys, passwords, hashes, or files leave the client browser RAM. |
-| **Memory Sanitization** | `URL.revokeObjectURL()`, typed array `.fill(0)` zeroing, and self-destruct triggers purge in-memory buffers. |
+| **Memory Sanitization** | `URL.revokeObjectURL()`, typed array `.fill(0)` zeroing, and self-destruct triggers clear application-controlled buffers; no guarantee of recovering or erasing every browser-managed copy. |
 
 ---
 
