@@ -1,12 +1,16 @@
-# Vaultify — Zero-Knowledge Offline File Encryption & Steganography Suite
+# Vaultify | Offline file encryption and integrity verification
 
-[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
-[![PWA Ready](https://img.shields.io/badge/PWA-v2%20Offline%20Ready-success.svg)](https://developer.mozilla.org/en-US/docs/Web/Progressive_web_apps)
-[![Cryptography](https://img.shields.io/badge/Crypto-Web%20Crypto%20API%20(AES--256--GCM)-orange.svg)](https://developer.mozilla.org/en-US/docs/Web/API/Web_Crypto_API)
-[![Execution](https://img.shields.io/badge/Execution-100%25%20Client--Side%20Offline-brightgreen.svg)]()
-[![Author](https://img.shields.io/badge/Author-Srinivas%20Jangiti-purple.svg)](https://www.linkedin.com/in/srinivasajan/)
+A client-side progressive web application exploring authenticated file encryption, integrity checks and PNG data embedding using browser cryptography APIs.
 
-> **Vaultify** is a client-side file encryption, PNG data embedding, integrity verification, and in-memory sanitization demonstration. It transforms sensitive files into authenticated encrypted containers or conceals them inside ordinary PNG carrier photos — with zero server interaction, zero telemetry, optional keyfile support and in-memory buffer clearing.
+[Project demo](https://vaultify-red.vercel.app) · [Application source](app.js) · [Web app manifest](manifest.json) · [License](LICENSE)
+
+## Project highlights
+
+- **Cryptography:** AES-GCM authenticated encryption and PBKDF2 key derivation through Web Crypto.
+- **Application engineering:** An offline-capable web interface, service worker, archive processing and browser-based integrity checks.
+- **Engineering documentation:** Container format, threat-model notes and the limits of in-memory cleanup are recorded below.
+
+> **Scope:** Unaudited portfolio prototype, not a certified security product. Clearing browser buffers is not physical disk sanitization, and sensitive data should not depend on this experimental tool.
 
 ---
 
@@ -20,7 +24,6 @@
 | **Medium** | [medium.com/@sriwanders](https://medium.com/@sriwanders) |
 | **YouTube** | [youtube.com/@srinivasjan](https://www.youtube.com/@srinivasjan) |
 | **Email** | [srinivasajan.work@gmail.com](mailto:srinivasajan.work@gmail.com) |
-| **Mobile** | `+91 8767505121` |
 
 ---
 
